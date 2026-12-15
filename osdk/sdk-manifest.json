@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-character-creator-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCharacterCreator",
+  "ontologySha256": "e35b6509e9491c941c50b7a1ffb540d9e7b982035a1db1aa316b7d1c7e970c6c",
+  "ontologyMetadataSha256": "589b8950b432ca874437dbd75e4c9195cded5ef483b5575e273430b71269de1a",
+  "sdkTreeSha256": "3b5c43003ea8ffff95878216b2556ecbabe98ec0ae5211a36be42eff5546ae65",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "703a8c8e0c3ef0caf409cd3e98cac0ab603d86450521c06275e547c610f5de28"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "00f578e6bd3bea28c6c0f09e86e26a597c50f831d1a18fb25f3b05be815fba70"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d586ae2342ac7334f05911167847f759270eeb619ab09972850540b327bc5715"
+    },
+    {
+      "path": "sdk/ontology/actions/activateExpressionBridge.ts",
+      "sha256": "2752b571f971edf53f476c147ac83b0885b4022d0ad86b0b2707656d4c762a9b"
+    },
+    {
+      "path": "sdk/ontology/actions/attachAccessory.ts",
+      "sha256": "87fba04349d1b0b921d9d1b476a1a0ffc6b3231fa796b1be9f1009b63b7fbf7e"
+    },
+    {
+      "path": "sdk/ontology/actions/createCharacterDoc.ts",
+      "sha256": "a4440a5f62d4f378f248bd7d32fa975d6496f3a1b440b6eeb35031458b8520fb"
+    },
+    {
+      "path": "sdk/ontology/actions/exportVrm.ts",
+      "sha256": "f55077c224f02ec0d8c942d22246f60a37848544311b786211fad25d14896a84"
+    },
+    {
+      "path": "sdk/ontology/actions/renderThumbnail.ts",
+      "sha256": "672acf89712f93c4fd5b859d3dff4c6e25968f435e261d985165be79c2e39511"
+    },
+    {
+      "path": "sdk/ontology/actions/runGltfBuild.ts",
+      "sha256": "15de55bec895dde688299bee2641fdf475368d5f4815b39ab9c8a031b53138bf"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2bfdb4423cfdb3a1c033255a445186d4adac96c3fb17d77b4806b068c786a08a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f5d150b79136192bc720c45b8264477d4da4a29d19fd7c558e84160cd1795e8e"
+    },
+    {
+      "path": "sdk/ontology/objects/AccessoryDefinition.ts",
+      "sha256": "edbd9a67db4bfd48f47e29ba4ea0314b20cf3182772043be11c9fb57360ddc10"
+    },
+    {
+      "path": "sdk/ontology/objects/CharacterDoc.ts",
+      "sha256": "ff17959ed181c74722549d12f88c384dd0ae05638f8c55afea95985d8e058ffc"
+    },
+    {
+      "path": "sdk/ontology/objects/ExpressionBridge.ts",
+      "sha256": "c60bf0de9ce78b8a7a9aed7a5e60f60b0b20c02618eb41135e57422a5026b39b"
+    },
+    {
+      "path": "sdk/ontology/objects/GltfBuildArtifact.ts",
+      "sha256": "1b6144daeb4ffa807ea25bf3cd8132e97fa2437657200005cf0666531f46c842"
+    },
+    {
+      "path": "sdk/ontology/objects/ThumbnailPreview.ts",
+      "sha256": "de3213878efd88b4b7d3f774df2c673830c1ecd48474384157f49e09d615bac1"
+    },
+    {
+      "path": "sdk/ontology/objects/VrmExportRecord.ts",
+      "sha256": "0ee665794b42fa3c34a764d37ed3ff1b6ab7903c4c89271bb795ef57c50f7d38"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
