@@ -17,15 +17,17 @@ import type {
 
 export namespace ThumbnailPreview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'heightPx'
-    | 'isDefault'
-    | 'previewName'
+    | 'ontologyVerificationState'
     | 'renderedAt'
+    | 'renderMode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'widthPx';
@@ -35,6 +37,12 @@ export namespace ThumbnailPreview {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +82,27 @@ export namespace ThumbnailPreview {
     /**
      *   property status: active
      *
-     *   display name: 'IsDefault'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDefault: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PreviewName'
-     */
-    readonly previewName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RenderedAt'
      */
     readonly renderedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderMode'
+     */
+    readonly renderMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ThumbnailPreview extends $ObjectTypeDefinition {
     strictProps: ThumbnailPreview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ThumbnailPreview';
-    description: '2D rendered preview image generated from a character document for quick visual inspection.';
+    description: '2D rendered preview image generated from the character document for quick visual inspection.';
     displayName: 'Thumbnail Preview';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface ThumbnailPreview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       characterDoc: $ObjectMetadata.Link<CharacterDoc, false>;
@@ -158,6 +172,12 @@ export interface ThumbnailPreview extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +217,27 @@ export interface ThumbnailPreview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDefault'
+       *   display name: 'OntologyVerificationState'
        */
-      isDefault: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PreviewName'
-       */
-      previewName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RenderedAt'
        */
       renderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderMode'
+       */
+      renderMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CharacterDoc } from './CharacterDoc.js';
-import type { VrmExportRecord } from './VrmExportRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +17,8 @@ import type {
 
 export namespace ExpressionBridge {
   export type PropertyKeys =
-    | 'blendWeight'
+    | 'blendShapeWeight'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,22 +26,29 @@ export namespace ExpressionBridge {
     | 'expressionName'
     | 'governanceStatus'
     | 'isActive'
-    | 'secondaryWeight'
+    | 'morphTargetCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly characterDoc: $SingleLinkAccessor<CharacterDoc>;
-    readonly exportRecords: VrmExportRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlendWeight'
+     *   display name: 'BlendShapeWeight'
      */
-    readonly blendWeight: $PropType['double'] | undefined;
+    readonly blendShapeWeight: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +94,21 @@ export namespace ExpressionBridge {
     /**
      *   property status: active
      *
-     *   display name: 'SecondaryWeight'
+     *   display name: 'MorphTargetCount'
      */
-    readonly secondaryWeight: $PropType['double'] | undefined;
+    readonly morphTargetCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +151,7 @@ export interface ExpressionBridge extends $ObjectTypeDefinition {
     strictProps: ExpressionBridge.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExpressionBridge';
-    description: 'EDN mapping that translates facial expression parameters into VRM blend-shape weights.';
+    description: 'EDN record mapping facial expression blendshapes to VRM morph targets.';
     displayName: 'Expression Bridge';
     icon: {
       type: 'blueprint';
@@ -141,14 +160,13 @@ export interface ExpressionBridge extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       characterDoc: $ObjectMetadata.Link<CharacterDoc, false>;
-      exportRecords: $ObjectMetadata.Link<VrmExportRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +175,15 @@ export interface ExpressionBridge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlendWeight'
+       *   display name: 'BlendShapeWeight'
        */
-      blendWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      blendShapeWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +229,21 @@ export interface ExpressionBridge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SecondaryWeight'
+       *   display name: 'MorphTargetCount'
        */
-      secondaryWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      morphTargetCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

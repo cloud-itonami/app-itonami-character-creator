@@ -29,6 +29,12 @@ export namespace runGltfBuild {
       nullable: true;
       type: 'timestamp';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,23 +59,35 @@ export namespace runGltfBuild {
       nullable: false;
       type: 'string';
     };
-    fileSizeBytes: {
-      displayName: 'FileSizeBytes';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    isGpuAccelerated: {
+      displayName: 'IsGpuAccelerated';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     nodeCount: {
       displayName: 'NodeCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,7 +104,7 @@ export namespace runGltfBuild {
   };
 
   /**
-   * Execute the pipeline step that converts raw MeshPart data into GLTF accessors and nodes.
+   * Triggers the character-creator gltf-build pipeline stage, converting raw MeshPart data into glTF accessors and nodes.
    */
   export interface Params {
     readonly accessorCount: ActionParam.PrimitiveType<'integer'>;
@@ -94,6 +112,8 @@ export namespace runGltfBuild {
     readonly buildVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly builtAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace runGltfBuild {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fileSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isGpuAccelerated?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace runGltfBuild {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the pipeline step that converts raw MeshPart data into GLTF accessors and nodes.
+     * Triggers the character-creator gltf-build pipeline stage, converting raw MeshPart data into glTF accessors and nodes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runGltfBuild.Params,
@@ -132,7 +156,7 @@ export namespace runGltfBuild {
 }
 
 /**
- * Execute the pipeline step that converts raw MeshPart data into GLTF accessors and nodes.
+ * Triggers the character-creator gltf-build pipeline stage, converting raw MeshPart data into glTF accessors and nodes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -141,21 +165,24 @@ export namespace runGltfBuild {
  * @param {ActionParam.PrimitiveType<"integer">} accessorCount
  * @param {ActionParam.PrimitiveType<"string">} buildVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} [builtAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [fileSizeBytes]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isGpuAccelerated]
  * @param {ActionParam.PrimitiveType<"integer">} nodeCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runGltfBuild extends ActionDefinition<runGltfBuild.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runGltfBuild';
-    description: 'Execute the pipeline step that converts raw MeshPart data into GLTF accessors and nodes.';
-    displayName: 'Run GLTF Build';
+    description: 'Triggers the character-creator gltf-build pipeline stage, converting raw MeshPart data into glTF accessors and nodes.';
+    displayName: 'Run glTF Build';
     modifiedEntities: {
       GltfBuildArtifact: {
         created: true;

@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-character-creator")
   (:iri-base "https://itonami.cloud/ns/character-creator-vrm#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :character-creator-vrm/CharacterDoc
     (:extends [:kotoba/Resource])
-    (:implements [:character-creator-vrm/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :character-creator-vrm/entityId)
-    (:required [:character-creator-vrm/entityId :character-creator-vrm/docName :character-creator-vrm/bodyShape :character-creator-vrm/hairColorHex :character-creator-vrm/eyeColorHex :character-creator-vrm/skinToneIndex])
-    (:invariant "Every CharacterDoc must contain at least one valid bodyShape and all color fields must be valid hex strings.")
-    (:meaning "governs"))
+    (:required [:character-creator-vrm/entityId :character-creator-vrm/characterName :character-creator-vrm/bodyType :character-creator-vrm/heightMeters :character-creator-vrm/isFemale])
+    (:invariant "A CharacterDoc must carry a non-empty validationDigest before any downstream pipeline stage (gltf-build, vrm-export) may execute.")
+    (:meaning "governed-artifact"))
 
   (class :character-creator-vrm/AccessoryDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:character-creator-vrm/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :character-creator-vrm/entityId)
-    (:required [:character-creator-vrm/entityId :character-creator-vrm/accessoryName :character-creator-vrm/slotIndex :character-creator-vrm/meshPartCount :character-creator-vrm/isEquippable])
-    (:invariant "No two AccessoryDefinitions may occupy the same slotIndex on the same CharacterDoc.")
-    (:meaning "constrains"))
+    (:required [:character-creator-vrm/entityId :character-creator-vrm/accessoryName :character-creator-vrm/slotIndex :character-creator-vrm/isEquipped :character-creator-vrm/meshVertexCount])
+    (:invariant "No two AccessoryDefinitions linked to the same CharacterDoc may share an identical slotIndex value.")
+    (:meaning "structural-constraint"))
 
   (class :character-creator-vrm/ExpressionBridge
     (:extends [:kotoba/Resource])
-    (:implements [:character-creator-vrm/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :character-creator-vrm/entityId)
-    (:required [:character-creator-vrm/entityId :character-creator-vrm/expressionName :character-creator-vrm/blendWeight :character-creator-vrm/secondaryWeight :character-creator-vrm/isActive])
-    (:invariant "All blendWeight and secondaryWeight values on an ExpressionBridge must fall within the range 0.0 to 1.0 inclusive.")
-    (:meaning "validates"))
+    (:required [:character-creator-vrm/entityId :character-creator-vrm/expressionName :character-creator-vrm/blendShapeWeight :character-creator-vrm/isActive :character-creator-vrm/morphTargetCount])
+    (:invariant "blendShapeWeight must always fall within the closed interval [0.0, 1.0]; values outside this range are rejected at admission.")
+    (:meaning "value-range"))
 
   (class :character-creator-vrm/GltfBuildArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:character-creator-vrm/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :character-creator-vrm/entityId)
-    (:required [:character-creator-vrm/entityId :character-creator-vrm/buildVersion :character-creator-vrm/accessorCount :character-creator-vrm/nodeCount :character-creator-vrm/fileSizeBytes :character-creator-vrm/builtAt])
-    (:invariant "A GltfBuildArtifact is only valid when accessorCount and nodeCount are both strictly positive.")
-    (:meaning "ensures"))
-
-  (class :character-creator-vrm/ThumbnailPreview
-    (:extends [:kotoba/Resource])
-    (:implements [:character-creator-vrm/DomainGovernedArtifact])
-    (:primary-key :character-creator-vrm/entityId)
-    (:required [:character-creator-vrm/entityId :character-creator-vrm/previewName :character-creator-vrm/widthPx :character-creator-vrm/heightPx :character-creator-vrm/isDefault :character-creator-vrm/renderedAt])
-    (:invariant "A VrmExportRecord cannot be marked isVerified unless its associated GltfBuildArtifact has a successful buildVersion.")
-    (:meaning "gates"))
+    (:required [:character-creator-vrm/entityId :character-creator-vrm/buildVersion :character-creator-vrm/nodeCount :character-creator-vrm/accessorCount :character-creator-vrm/isGpuAccelerated :character-creator-vrm/builtAt])
+    (:invariant "A VrmExportRecord may only transition to a distributable state when egressPermitted is true, as governed by ADR-2608130100.")
+    (:meaning "governance-gate"))
 
   (class :character-creator-vrm/VrmExportRecord
     (:extends [:kotoba/Resource])
-    (:implements [:character-creator-vrm/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :character-creator-vrm/entityId)
-    (:required [:character-creator-vrm/entityId :character-creator-vrm/exportPath :character-creator-vrm/fileSizeBytes :character-creator-vrm/exportFormat :character-creator-vrm/isVerified :character-creator-vrm/exportedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Record tracking a completed .vrm GLB export from the character pipeline."))
+    (:required [:character-creator-vrm/entityId :character-creator-vrm/exportFilename :character-creator-vrm/fileSizeBytes :character-creator-vrm/vrmVersion :character-creator-vrm/exportedAt])
+    (:invariant "Every GltfBuildArtifact must be linked to exactly one CharacterDoc via producesBuildArtifact to preserve full pipeline provenance.")
+    (:meaning "lineage-tracking"))
 
-  (relation :character-creator-vrm/characterDocHasAccessory
+  (class :character-creator-vrm/ThumbnailPreview
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :character-creator-vrm/entityId)
+    (:required [:character-creator-vrm/entityId :character-creator-vrm/renderMode :character-creator-vrm/widthPx :character-creator-vrm/heightPx :character-creator-vrm/renderedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "2D rendered preview image generated from the character document for quick visual inspection."))
+
+  (relation :character-creator-vrm/hasAccessory
     (:from :character-creator-vrm/CharacterDoc)
     (:to :character-creator-vrm/AccessoryDefinition)
     (:foreign-key :character-creator-vrm/entityId))
 
-  (relation :character-creator-vrm/characterDocHasExpressionBridge
+  (relation :character-creator-vrm/hasExpressionBridge
     (:from :character-creator-vrm/CharacterDoc)
     (:to :character-creator-vrm/ExpressionBridge)
     (:foreign-key :character-creator-vrm/entityId))
 
-  (relation :character-creator-vrm/characterDocHasThumbnailPreview
+  (relation :character-creator-vrm/producesBuildArtifact
     (:from :character-creator-vrm/CharacterDoc)
-    (:to :character-creator-vrm/ThumbnailPreview)
+    (:to :character-creator-vrm/GltfBuildArtifact)
     (:foreign-key :character-creator-vrm/entityId))
 
-  (relation :character-creator-vrm/gltfBuildArtifactFeedsExport
+  (relation :character-creator-vrm/generatesExport
     (:from :character-creator-vrm/GltfBuildArtifact)
     (:to :character-creator-vrm/VrmExportRecord)
     (:foreign-key :character-creator-vrm/entityId))
 
-  (relation :character-creator-vrm/expressionBridgeDrivesExport
-    (:from :character-creator-vrm/ExpressionBridge)
-    (:to :character-creator-vrm/VrmExportRecord)
+  (relation :character-creator-vrm/rendersThumbnail
+    (:from :character-creator-vrm/CharacterDoc)
+    (:to :character-creator-vrm/ThumbnailPreview)
     (:foreign-key :character-creator-vrm/entityId))
+
+  (cross-relation :character-creator-vrm/characterCreatorVrmToRepositoryAnchor
+    (:from :character-creator-vrm/CharacterDoc)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :character-creator-vrm/repositoryAnchorId))
+
+  (cross-relation :character-creator-vrm/characterCreatorVrmToCanonicalParent
+    (:from :character-creator-vrm/CharacterDoc)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :character-creator-vrm/canonicalTargetId))
 
   (action :character-creator-vrm/create-character-doc
     (:target :character-creator-vrm/CharacterDoc)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initialize a new EDN character document with default body shape and color parameters."))
+    (:meaning "Initializes a new EDN CharacterDoc record with validated body parameters and computes the initial validation digest."))
 
   (action :character-creator-vrm/attach-accessory
     (:target :character-creator-vrm/AccessoryDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Link an accessory definition to a character document at the specified bone slot."))
+    (:meaning "Links an AccessoryDefinition to a CharacterDoc at the specified slot index and marks it as equipped."))
 
   (action :character-creator-vrm/activate-expression-bridge
     (:target :character-creator-vrm/ExpressionBridge)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Toggle an expression bridge to active state, applying its blend-shape weights."))
+    (:meaning "Sets the isActive flag to true on an ExpressionBridge and applies the blendshape weight to the character's morph targets."))
 
   (action :character-creator-vrm/run-gltf-build
     (:target :character-creator-vrm/GltfBuildArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute the pipeline step that converts raw MeshPart data into GLTF accessors and nodes."))
+    (:meaning "Triggers the character-creator gltf-build pipeline stage, converting raw MeshPart data into glTF accessors and nodes."))
 
   (action :character-creator-vrm/export-vrm
     (:target :character-creator-vrm/VrmExportRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger the final export step producing .vrm GLB bytes from the assembled VRM document."))
+    (:meaning "Executes the vrm.export/export-glb stage to produce final .vrm GLB bytes from the assembled VRM document."))
 
   (action :character-creator-vrm/render-thumbnail
     (:target :character-creator-vrm/ThumbnailPreview)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate a 2D preview image from the current character document state."))
+    (:meaning "Generates a 2D preview image of the character at the specified render mode and resolution."))
 
 )

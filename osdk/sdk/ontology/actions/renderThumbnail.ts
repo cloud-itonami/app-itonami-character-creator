@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace renderThumbnail {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,16 +53,10 @@ export namespace renderThumbnail {
       nullable: false;
       type: 'integer';
     };
-    isDefault: {
-      displayName: 'IsDefault';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    previewName: {
-      displayName: 'PreviewName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     renderedAt: {
@@ -64,6 +64,18 @@ export namespace renderThumbnail {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    renderMode: {
+      displayName: 'RenderMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,11 @@ export namespace renderThumbnail {
   };
 
   /**
-   * Generate a 2D preview image from the current character document state.
+   * Generates a 2D preview image of the character at the specified render mode and resolution.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,11 +115,13 @@ export namespace renderThumbnail {
 
     readonly heightPx: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isDefault?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly previewName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly renderedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly renderMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace renderThumbnail {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a 2D preview image from the current character document state.
+     * Generates a 2D preview image of the character at the specified render mode and resolution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: renderThumbnail.Params,
@@ -132,21 +148,23 @@ export namespace renderThumbnail {
 }
 
 /**
- * Generate a 2D preview image from the current character document state.
+ * Generates a 2D preview image of the character at the specified render mode and resolution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"integer">} heightPx
- * @param {ActionParam.PrimitiveType<"boolean">} [isDefault]
- * @param {ActionParam.PrimitiveType<"string">} previewName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [renderedAt]
+ * @param {ActionParam.PrimitiveType<"string">} renderMode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"integer">} widthPx
@@ -154,7 +172,7 @@ export namespace renderThumbnail {
 export interface renderThumbnail extends ActionDefinition<renderThumbnail.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'renderThumbnail';
-    description: 'Generate a 2D preview image from the current character document state.';
+    description: 'Generates a 2D preview image of the character at the specified render mode and resolution.';
     displayName: 'Render Thumbnail';
     modifiedEntities: {
       ThumbnailPreview: {

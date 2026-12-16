@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CharacterDoc } from './CharacterDoc.js';
 import type { VrmExportRecord } from './VrmExportRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,17 +21,21 @@ export namespace GltfBuildArtifact {
     | 'accessorCount'
     | 'buildVersion'
     | 'builtAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fileSizeBytes'
     | 'governanceStatus'
+    | 'isGpuAccelerated'
     | 'nodeCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly characterDoc: $SingleLinkAccessor<CharacterDoc>;
     readonly exportRecords: VrmExportRecord.ObjectSet;
   }
 
@@ -53,6 +58,12 @@ export namespace GltfBuildArtifact {
      *   display name: 'BuiltAt'
      */
     readonly builtAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +91,33 @@ export namespace GltfBuildArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'FileSizeBytes'
-     */
-    readonly fileSizeBytes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'IsGpuAccelerated'
+     */
+    readonly isGpuAccelerated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NodeCount'
      */
     readonly nodeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +160,8 @@ export interface GltfBuildArtifact extends $ObjectTypeDefinition {
     strictProps: GltfBuildArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GltfBuildArtifact';
-    description: 'Intermediate GLTF build output containing raw mesh parts converted to accessors and nodes.';
-    displayName: 'GLTF Build Artifact';
+    description: 'Intermediate glTF build output produced by the character-creator gltf-build stage.';
+    displayName: 'glTF Build Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,12 +169,13 @@ export interface GltfBuildArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      characterDoc: $ObjectMetadata.Link<CharacterDoc, false>;
       exportRecords: $ObjectMetadata.Link<VrmExportRecord, true>;
     };
     pluralDisplayName: '';
@@ -179,6 +203,12 @@ export interface GltfBuildArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -203,21 +233,33 @@ export interface GltfBuildArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileSizeBytes'
-       */
-      fileSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'IsGpuAccelerated'
+       */
+      isGpuAccelerated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NodeCount'
        */
       nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -16,6 +16,8 @@ export {
   CharacterDoc,
   ExpressionBridge,
   GltfBuildArtifact,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ThumbnailPreview,
   VrmExportRecord,
 } from './ontology/objects.js';

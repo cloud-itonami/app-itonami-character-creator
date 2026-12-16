@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-expression-bridge": {
       "apiName": "activate-expression-bridge",
-      "description": "Toggle an expression bridge to active state, applying its blend-shape weights.",
+      "description": "Sets the isActive flag to true on an ExpressionBridge and applies the blendshape weight to the character's morph targets.",
       "displayName": "Activate Expression Bridge",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "blendWeight": {
+        "blendShapeWeight": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "BlendWeight",
+          "displayName": "BlendShapeWeight",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -124,16 +133,34 @@
           },
           "description": "",
           "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "morphTargetCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MorphTargetCount",
           "required": false,
           "typeClasses": []
         },
-        "secondaryWeight": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SecondaryWeight",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "attach-accessory": {
       "apiName": "attach-accessory",
-      "description": "Link an accessory definition to a character document at the specified bone slot.",
+      "description": "Links an AccessoryDefinition to a CharacterDoc at the specified slot index and marks it as equipped.",
       "displayName": "Attach Accessory",
       "operations": [
         {
@@ -176,6 +203,15 @@
           "description": "",
           "displayName": "AccessoryName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -267,22 +303,40 @@
             }
           }
         },
-        "isEquippable": {
+        "isEquipped": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEquippable",
-          "required": false,
+          "displayName": "IsEquipped",
+          "required": true,
           "typeClasses": []
         },
-        "meshPartCount": {
+        "meshVertexCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "MeshPartCount",
-          "required": true,
+          "displayName": "MeshVertexCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "slotIndex": {
@@ -318,7 +372,7 @@
     },
     "create-character-doc": {
       "apiName": "create-character-doc",
-      "description": "Initialize a new EDN character document with default body shape and color parameters.",
+      "description": "Initializes a new EDN CharacterDoc record with validated body parameters and computes the initial validation digest.",
       "displayName": "Create Character Document",
       "operations": [
         {
@@ -327,12 +381,30 @@
         }
       ],
       "parameters": {
-        "bodyShape": {
+        "bodyType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BodyShape",
+          "displayName": "BodyType",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "characterName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CharacterName",
           "required": true,
           "typeClasses": []
         },
@@ -342,15 +414,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "docName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocName",
           "required": true,
           "typeClasses": []
         },
@@ -398,15 +461,6 @@
               }
             }
           }
-        },
-        "eyeColorHex": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EyeColorHex",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -443,21 +497,39 @@
             }
           }
         },
-        "hairColorHex": {
+        "heightMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HeightMeters",
+          "required": true,
+          "typeClasses": []
+        },
+        "isFemale": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFemale",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HairColorHex",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "skinToneIndex": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SkinToneIndex",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -485,7 +557,7 @@
     },
     "export-vrm": {
       "apiName": "export-vrm",
-      "description": "Trigger the final export step producing .vrm GLB bytes from the assembled VRM document.",
+      "description": "Executes the vrm.export/export-glb stage to produce final .vrm GLB bytes from the assembled VRM document.",
       "displayName": "Export VRM",
       "operations": [
         {
@@ -494,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -548,21 +629,12 @@
             }
           }
         },
-        "exportFormat": {
+        "exportFilename": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExportFormat",
-          "required": true,
-          "typeClasses": []
-        },
-        "exportPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExportPath",
+          "displayName": "ExportFilename",
           "required": true,
           "typeClasses": []
         },
@@ -619,12 +691,21 @@
             }
           }
         },
-        "isVerified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -645,6 +726,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "vrmVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VrmVersion",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.export-vrm",
@@ -652,7 +742,7 @@
     },
     "render-thumbnail": {
       "apiName": "render-thumbnail",
-      "description": "Generate a 2D preview image from the current character document state.",
+      "description": "Generates a 2D preview image of the character at the specified render mode and resolution.",
       "displayName": "Render Thumbnail",
       "operations": [
         {
@@ -661,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -759,21 +858,21 @@
           "required": true,
           "typeClasses": []
         },
-        "isDefault": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDefault",
-          "required": false,
-          "typeClasses": []
-        },
-        "previewName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PreviewName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RenderMode",
           "required": true,
           "typeClasses": []
         },
@@ -783,6 +882,15 @@
           },
           "description": "",
           "displayName": "RenderedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -819,8 +927,8 @@
     },
     "run-gltf-build": {
       "apiName": "run-gltf-build",
-      "description": "Execute the pipeline step that converts raw MeshPart data into GLTF accessors and nodes.",
-      "displayName": "Run GLTF Build",
+      "description": "Triggers the character-creator gltf-build pipeline stage, converting raw MeshPart data into glTF accessors and nodes.",
+      "displayName": "Run glTF Build",
       "operations": [
         {
           "objectTypeApiName": "GltfBuildArtifact",
@@ -852,6 +960,15 @@
           },
           "description": "",
           "displayName": "BuiltAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -909,15 +1026,6 @@
             }
           }
         },
-        "fileSizeBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FileSizeBytes",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -953,6 +1061,15 @@
             }
           }
         },
+        "isGpuAccelerated": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsGpuAccelerated",
+          "required": false,
+          "typeClasses": []
+        },
         "nodeCount": {
           "dataType": {
             "type": "integer"
@@ -960,6 +1077,24 @@
           "description": "",
           "displayName": "NodeCount",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -987,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-character-creator under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AccessoryDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1110,7 +1237,7 @@
           "cardinality": "ONE",
           "displayName": "characterDoc",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CharacterDoc.character-doc-has-accessory.AccessoryDefinition",
+          "linkTypeRid": "ri.CharacterDoc.has-accessory.AccessoryDefinition",
           "objectTypeApiName": "CharacterDoc",
           "status": "ACTIVE"
         }
@@ -1119,7 +1246,7 @@
         "aliases": [],
         "apiName": "AccessoryDefinition",
         "datasources": [],
-        "description": "EDN record describing a wearable accessory (hair clips, glasses, etc.) attachable to a character.",
+        "description": "EDN record describing a wearable accessory (hair, clothing, prop) attachable to a character.",
         "displayName": "Accessory Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1135,6 +1262,18 @@
             },
             "displayName": "AccessoryName",
             "rid": "ri.AccessoryDefinition.accessoryName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AccessoryDefinition.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1201,24 +1340,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEquippable": {
+          "isEquipped": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEquippable",
-            "rid": "ri.AccessoryDefinition.isEquippable",
+            "displayName": "IsEquipped",
+            "rid": "ri.AccessoryDefinition.isEquipped",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meshPartCount": {
+          "meshVertexCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MeshPartCount",
-            "rid": "ri.AccessoryDefinition.meshPartCount",
+            "displayName": "MeshVertexCount",
+            "rid": "ri.AccessoryDefinition.meshVertexCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AccessoryDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AccessoryDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1271,7 +1434,7 @@
     "CharacterDoc": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1283,7 +1446,7 @@
           "apiName": "accessoryDefinitions",
           "cardinality": "MANY",
           "displayName": "accessoryDefinitions",
-          "linkTypeRid": "ri.CharacterDoc.character-doc-has-accessory.AccessoryDefinition",
+          "linkTypeRid": "ri.CharacterDoc.has-accessory.AccessoryDefinition",
           "objectTypeApiName": "AccessoryDefinition",
           "status": "ACTIVE"
         },
@@ -1291,16 +1454,42 @@
           "apiName": "expressionBridges",
           "cardinality": "MANY",
           "displayName": "expressionBridges",
-          "linkTypeRid": "ri.CharacterDoc.character-doc-has-expression-bridge.ExpressionBridge",
+          "linkTypeRid": "ri.CharacterDoc.has-expression-bridge.ExpressionBridge",
           "objectTypeApiName": "ExpressionBridge",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "buildArtifacts",
+          "cardinality": "MANY",
+          "displayName": "buildArtifacts",
+          "linkTypeRid": "ri.CharacterDoc.produces-build-artifact.GltfBuildArtifact",
+          "objectTypeApiName": "GltfBuildArtifact",
           "status": "ACTIVE"
         },
         {
           "apiName": "thumbnailPreviews",
           "cardinality": "MANY",
           "displayName": "thumbnailPreviews",
-          "linkTypeRid": "ri.CharacterDoc.character-doc-has-thumbnail-preview.ThumbnailPreview",
+          "linkTypeRid": "ri.CharacterDoc.renders-thumbnail.ThumbnailPreview",
           "objectTypeApiName": "ThumbnailPreview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.character-creator-vrm-to-repository-anchor.CharacterDoc",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.character-creator-vrm-to-canonical-parent.CharacterDoc",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1308,7 +1497,7 @@
         "aliases": [],
         "apiName": "CharacterDoc",
         "datasources": [],
-        "description": "EDN-native character specification that drives the generation pipeline from schema to VRM output.",
+        "description": "EDN-native character definition record that drives the full VRM generation pipeline.",
         "displayName": "Character Document",
         "icon": {
           "color": "#2D72D2",
@@ -1318,12 +1507,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bodyShape": {
+          "bodyType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BodyShape",
-            "rid": "ri.CharacterDoc.bodyShape",
+            "displayName": "BodyType",
+            "rid": "ri.CharacterDoc.bodyType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharacterDoc.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "characterName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CharacterName",
+            "rid": "ri.CharacterDoc.characterName",
             "status": {
               "type": "active"
             },
@@ -1336,18 +1549,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CharacterDoc.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "docName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocName",
-            "rid": "ri.CharacterDoc.docName",
             "status": {
               "type": "active"
             },
@@ -1390,18 +1591,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eyeColorHex": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EyeColorHex",
-            "rid": "ri.CharacterDoc.eyeColorHex",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1414,24 +1603,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hairColorHex": {
+          "heightMeters": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "HairColorHex",
-            "rid": "ri.CharacterDoc.hairColorHex",
+            "displayName": "HeightMeters",
+            "rid": "ri.CharacterDoc.heightMeters",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "skinToneIndex": {
+          "isFemale": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "SkinToneIndex",
-            "rid": "ri.CharacterDoc.skinToneIndex",
+            "displayName": "IsFemale",
+            "rid": "ri.CharacterDoc.isFemale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharacterDoc.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharacterDoc.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1472,7 +1685,7 @@
     "ExpressionBridge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1485,16 +1698,8 @@
           "cardinality": "ONE",
           "displayName": "characterDoc",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CharacterDoc.character-doc-has-expression-bridge.ExpressionBridge",
+          "linkTypeRid": "ri.CharacterDoc.has-expression-bridge.ExpressionBridge",
           "objectTypeApiName": "CharacterDoc",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "exportRecords",
-          "cardinality": "MANY",
-          "displayName": "exportRecords",
-          "linkTypeRid": "ri.ExpressionBridge.expression-bridge-drives-export.VrmExportRecord",
-          "objectTypeApiName": "VrmExportRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1502,7 +1707,7 @@
         "aliases": [],
         "apiName": "ExpressionBridge",
         "datasources": [],
-        "description": "EDN mapping that translates facial expression parameters into VRM blend-shape weights.",
+        "description": "EDN record mapping facial expression blendshapes to VRM morph targets.",
         "displayName": "Expression Bridge",
         "icon": {
           "color": "#2D72D2",
@@ -1512,12 +1717,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "blendWeight": {
+          "blendShapeWeight": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "BlendWeight",
-            "rid": "ri.ExpressionBridge.blendWeight",
+            "displayName": "BlendShapeWeight",
+            "rid": "ri.ExpressionBridge.blendShapeWeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExpressionBridge.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1608,12 +1825,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "secondaryWeight": {
+          "morphTargetCount": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "SecondaryWeight",
-            "rid": "ri.ExpressionBridge.secondaryWeight",
+            "displayName": "MorphTargetCount",
+            "rid": "ri.ExpressionBridge.morphTargetCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExpressionBridge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExpressionBridge.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1654,7 +1895,7 @@
     "GltfBuildArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1663,10 +1904,19 @@
       },
       "linkTypes": [
         {
+          "apiName": "characterDoc",
+          "cardinality": "ONE",
+          "displayName": "characterDoc",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CharacterDoc.produces-build-artifact.GltfBuildArtifact",
+          "objectTypeApiName": "CharacterDoc",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "exportRecords",
           "cardinality": "MANY",
           "displayName": "exportRecords",
-          "linkTypeRid": "ri.GltfBuildArtifact.gltf-build-artifact-feeds-export.VrmExportRecord",
+          "linkTypeRid": "ri.GltfBuildArtifact.generates-export.VrmExportRecord",
           "objectTypeApiName": "VrmExportRecord",
           "status": "ACTIVE"
         }
@@ -1675,8 +1925,8 @@
         "aliases": [],
         "apiName": "GltfBuildArtifact",
         "datasources": [],
-        "description": "Intermediate GLTF build output containing raw mesh parts converted to accessors and nodes.",
-        "displayName": "GLTF Build Artifact",
+        "description": "Intermediate glTF build output produced by the character-creator gltf-build stage.",
+        "displayName": "glTF Build Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1715,6 +1965,18 @@
             },
             "displayName": "BuiltAt",
             "rid": "ri.GltfBuildArtifact.builtAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GltfBuildArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1769,18 +2031,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fileSizeBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FileSizeBytes",
-            "rid": "ri.GltfBuildArtifact.fileSizeBytes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1793,12 +2043,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isGpuAccelerated": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsGpuAccelerated",
+            "rid": "ri.GltfBuildArtifact.isGpuAccelerated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "nodeCount": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "NodeCount",
             "rid": "ri.GltfBuildArtifact.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GltfBuildArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GltfBuildArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1839,7 +2125,7 @@
     "ThumbnailPreview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1852,7 +2138,7 @@
           "cardinality": "ONE",
           "displayName": "characterDoc",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CharacterDoc.character-doc-has-thumbnail-preview.ThumbnailPreview",
+          "linkTypeRid": "ri.CharacterDoc.renders-thumbnail.ThumbnailPreview",
           "objectTypeApiName": "CharacterDoc",
           "status": "ACTIVE"
         }
@@ -1861,7 +2147,7 @@
         "aliases": [],
         "apiName": "ThumbnailPreview",
         "datasources": [],
-        "description": "2D rendered preview image generated from a character document for quick visual inspection.",
+        "description": "2D rendered preview image generated from the character document for quick visual inspection.",
         "displayName": "Thumbnail Preview",
         "icon": {
           "color": "#2D72D2",
@@ -1871,6 +2157,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ThumbnailPreview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1943,24 +2241,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDefault": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDefault",
-            "rid": "ri.ThumbnailPreview.isDefault",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ThumbnailPreview.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "previewName": {
+          "renderMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PreviewName",
-            "rid": "ri.ThumbnailPreview.previewName",
+            "displayName": "RenderMode",
+            "rid": "ri.ThumbnailPreview.renderMode",
             "status": {
               "type": "active"
             },
@@ -1973,6 +2271,18 @@
             },
             "displayName": "RenderedAt",
             "rid": "ri.ThumbnailPreview.renderedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ThumbnailPreview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2025,7 +2335,7 @@
     "VrmExportRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2034,21 +2344,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "gltfBuildArtifact",
+          "apiName": "buildArtifact",
           "cardinality": "ONE",
-          "displayName": "gltfBuildArtifact",
+          "displayName": "buildArtifact",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GltfBuildArtifact.gltf-build-artifact-feeds-export.VrmExportRecord",
+          "linkTypeRid": "ri.GltfBuildArtifact.generates-export.VrmExportRecord",
           "objectTypeApiName": "GltfBuildArtifact",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "expressionBridge",
-          "cardinality": "ONE",
-          "displayName": "expressionBridge",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ExpressionBridge.expression-bridge-drives-export.VrmExportRecord",
-          "objectTypeApiName": "ExpressionBridge",
           "status": "ACTIVE"
         }
       ],
@@ -2056,7 +2357,7 @@
         "aliases": [],
         "apiName": "VrmExportRecord",
         "datasources": [],
-        "description": "Record tracking a completed .vrm GLB export from the character pipeline.",
+        "description": "Final .vrm GLB export record containing the assembled VRM document bytes.",
         "displayName": "VRM Export Record",
         "icon": {
           "color": "#2D72D2",
@@ -2066,6 +2367,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VrmExportRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2114,24 +2427,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exportFormat": {
+          "exportFilename": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExportFormat",
-            "rid": "ri.VrmExportRecord.exportFormat",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "exportPath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExportPath",
-            "rid": "ri.VrmExportRecord.exportPath",
+            "displayName": "ExportFilename",
+            "rid": "ri.VrmExportRecord.exportFilename",
             "status": {
               "type": "active"
             },
@@ -2174,12 +2475,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.VrmExportRecord.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VrmExportRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VrmExportRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2209,6 +2522,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "vrmVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VrmVersion",
+            "rid": "ri.VrmExportRecord.vrmVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.VrmExportRecord",
@@ -2216,54 +2541,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "characterCreatorVrmGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "characterCreatorVrmGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.character-creator-vrm-to-repository-anchor.CharacterDoc",
+          "objectTypeApiName": "CharacterDoc",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "characterCreatorVrmDomainItems",
+          "cardinality": "MANY",
+          "displayName": "characterCreatorVrmDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.character-creator-vrm-to-canonical-parent.CharacterDoc",
+          "objectTypeApiName": "CharacterDoc",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCharacterCreator",
-    "description": "Ontology for the EDN-native VRM character creation pipeline covering character documents, accessory definitions, expression bridges, GLTF build artifacts, and thumbnail previews.",
+    "description": "Governed ontology for the EDN-native VRM character creation pipeline covering character documents, accessories, expression bridges, glTF builds, VRM exports, and thumbnail previews.",
     "displayName": "VRM Character Creator Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-character-creator-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

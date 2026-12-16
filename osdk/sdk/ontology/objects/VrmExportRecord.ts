@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GltfBuildArtifact } from './GltfBuildArtifact.js';
-import type { ExpressionBridge } from './ExpressionBridge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,32 @@ import type {
 
 export namespace VrmExportRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'exportedAt'
-    | 'exportFormat'
-    | 'exportPath'
+    | 'exportFilename'
     | 'fileSizeBytes'
     | 'governanceStatus'
-    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'vrmVersion';
 
   export interface Links {
-    readonly expressionBridge: $SingleLinkAccessor<ExpressionBridge>;
-    readonly gltfBuildArtifact: $SingleLinkAccessor<GltfBuildArtifact>;
+    readonly buildArtifact: $SingleLinkAccessor<GltfBuildArtifact>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +76,9 @@ export namespace VrmExportRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExportFormat'
+     *   display name: 'ExportFilename'
      */
-    readonly exportFormat: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExportPath'
-     */
-    readonly exportPath: $PropType['string'] | undefined;
+    readonly exportFilename: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +94,15 @@ export namespace VrmExportRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +115,12 @@ export namespace VrmExportRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VrmVersion'
+     */
+    readonly vrmVersion: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +151,7 @@ export interface VrmExportRecord extends $ObjectTypeDefinition {
     strictProps: VrmExportRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VrmExportRecord';
-    description: 'Record tracking a completed .vrm GLB export from the character pipeline.';
+    description: 'Final .vrm GLB export record containing the assembled VRM document bytes.';
     displayName: 'VRM Export Record';
     icon: {
       type: 'blueprint';
@@ -148,19 +160,24 @@ export interface VrmExportRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      expressionBridge: $ObjectMetadata.Link<ExpressionBridge, false>;
-      gltfBuildArtifact: $ObjectMetadata.Link<GltfBuildArtifact, false>;
+      buildArtifact: $ObjectMetadata.Link<GltfBuildArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +211,9 @@ export interface VrmExportRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExportFormat'
+       *   display name: 'ExportFilename'
        */
-      exportFormat: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExportPath'
-       */
-      exportPath: $PropertyDef<'string', 'nullable', 'single'>;
+      exportFilename: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +229,15 @@ export interface VrmExportRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +250,12 @@ export interface VrmExportRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VrmVersion'
+       */
+      vrmVersion: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.VrmExportRecord';
     status: 'ACTIVE';
