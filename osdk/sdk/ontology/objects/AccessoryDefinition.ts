@@ -18,13 +18,16 @@ import type {
 export namespace AccessoryDefinition {
   export type PropertyKeys =
     | 'accessoryName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEquippable'
-    | 'meshPartCount'
+    | 'isEquipped'
+    | 'meshVertexCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'slotIndex'
     | 'updatedAt'
     | 'validationDigest';
@@ -40,6 +43,12 @@ export namespace AccessoryDefinition {
      *   display name: 'AccessoryName'
      */
     readonly accessoryName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +82,27 @@ export namespace AccessoryDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsEquippable'
+     *   display name: 'IsEquipped'
      */
-    readonly isEquippable: $PropType['boolean'] | undefined;
+    readonly isEquipped: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeshPartCount'
+     *   display name: 'MeshVertexCount'
      */
-    readonly meshPartCount: $PropType['integer'] | undefined;
+    readonly meshVertexCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface AccessoryDefinition extends $ObjectTypeDefinition {
     strictProps: AccessoryDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AccessoryDefinition';
-    description: 'EDN record describing a wearable accessory (hair clips, glasses, etc.) attachable to a character.';
+    description: 'EDN record describing a wearable accessory (hair, clothing, prop) attachable to a character.';
     displayName: 'Accessory Definition';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface AccessoryDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       characterDoc: $ObjectMetadata.Link<CharacterDoc, false>;
@@ -157,6 +178,12 @@ export interface AccessoryDefinition extends $ObjectTypeDefinition {
        *   display name: 'AccessoryName'
        */
       accessoryName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +217,27 @@ export interface AccessoryDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEquippable'
+       *   display name: 'IsEquipped'
        */
-      isEquippable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEquipped: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeshPartCount'
+       *   display name: 'MeshVertexCount'
        */
-      meshPartCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      meshVertexCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

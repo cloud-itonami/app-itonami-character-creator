@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace exportVrm {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,14 +47,8 @@ export namespace exportVrm {
       nullable: true;
       type: 'timestamp';
     };
-    exportFormat: {
-      displayName: 'ExportFormat';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    exportPath: {
-      displayName: 'ExportPath';
+    exportFilename: {
+      displayName: 'ExportFilename';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,11 +65,17 @@ export namespace exportVrm {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,12 +89,20 @@ export namespace exportVrm {
       nullable: false;
       type: 'string';
     };
+    vrmVersion: {
+      displayName: 'VrmVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Trigger the final export step producing .vrm GLB bytes from the assembled VRM document.
+   * Executes the vrm.export/export-glb stage to produce final .vrm GLB bytes from the assembled VRM document.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,25 +113,27 @@ export namespace exportVrm {
 
     readonly exportedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly exportFormat: ActionParam.PrimitiveType<'string'>;
-
-    readonly exportPath: ActionParam.PrimitiveType<'string'>;
+    readonly exportFilename: ActionParam.PrimitiveType<'string'>;
 
     readonly fileSizeBytes: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly vrmVersion: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger the final export step producing .vrm GLB bytes from the assembled VRM document.
+     * Executes the vrm.export/export-glb stage to produce final .vrm GLB bytes from the assembled VRM document.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: exportVrm.Params,
@@ -132,29 +148,31 @@ export namespace exportVrm {
 }
 
 /**
- * Trigger the final export step producing .vrm GLB bytes from the assembled VRM document.
+ * Executes the vrm.export/export-glb stage to produce final .vrm GLB bytes from the assembled VRM document.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [exportedAt]
- * @param {ActionParam.PrimitiveType<"string">} exportFormat
- * @param {ActionParam.PrimitiveType<"string">} exportPath
+ * @param {ActionParam.PrimitiveType<"string">} exportFilename
  * @param {ActionParam.PrimitiveType<"integer">} fileSizeBytes
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} vrmVersion
  */
 export interface exportVrm extends ActionDefinition<exportVrm.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'exportVrm';
-    description: 'Trigger the final export step producing .vrm GLB bytes from the assembled VRM document.';
+    description: 'Executes the vrm.export/export-glb stage to produce final .vrm GLB bytes from the assembled VRM document.';
     displayName: 'Export VRM';
     modifiedEntities: {
       VrmExportRecord: {

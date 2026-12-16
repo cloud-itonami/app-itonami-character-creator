@@ -3,7 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AccessoryDefinition } from './AccessoryDefinition.js';
 import type { ExpressionBridge } from './ExpressionBridge.js';
+import type { GltfBuildArtifact } from './GltfBuildArtifact.js';
 import type { ThumbnailPreview } from './ThumbnailPreview.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +22,27 @@ import type {
 
 export namespace CharacterDoc {
   export type PropertyKeys =
-    | 'bodyShape'
+    | 'bodyType'
+    | 'canonicalTargetId'
+    | 'characterName'
     | 'createdAt'
-    | 'docName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'eyeColorHex'
     | 'governanceStatus'
-    | 'hairColorHex'
-    | 'skinToneIndex'
+    | 'heightMeters'
+    | 'isFemale'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly accessoryDefinitions: AccessoryDefinition.ObjectSet;
+    readonly buildArtifacts: GltfBuildArtifact.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly expressionBridges: ExpressionBridge.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly thumbnailPreviews: ThumbnailPreview.ObjectSet;
   }
 
@@ -42,21 +50,27 @@ export namespace CharacterDoc {
     /**
      *   property status: active
      *
-     *   display name: 'BodyShape'
+     *   display name: 'BodyType'
      */
-    readonly bodyShape: $PropType['string'] | undefined;
+    readonly bodyType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharacterName'
+     */
+    readonly characterName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DocName'
-     */
-    readonly docName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +92,33 @@ export namespace CharacterDoc {
     /**
      *   property status: active
      *
-     *   display name: 'EyeColorHex'
-     */
-    readonly eyeColorHex: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HairColorHex'
+     *   display name: 'HeightMeters'
      */
-    readonly hairColorHex: $PropType['string'] | undefined;
+    readonly heightMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SkinToneIndex'
+     *   display name: 'IsFemale'
      */
-    readonly skinToneIndex: $PropType['integer'] | undefined;
+    readonly isFemale: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +161,7 @@ export interface CharacterDoc extends $ObjectTypeDefinition {
     strictProps: CharacterDoc.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CharacterDoc';
-    description: 'EDN-native character specification that drives the generation pipeline from schema to VRM output.';
+    description: 'EDN-native character definition record that drives the full VRM generation pipeline.';
     displayName: 'Character Document';
     icon: {
       type: 'blueprint';
@@ -150,14 +170,17 @@ export interface CharacterDoc extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       accessoryDefinitions: $ObjectMetadata.Link<AccessoryDefinition, true>;
+      buildArtifacts: $ObjectMetadata.Link<GltfBuildArtifact, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       expressionBridges: $ObjectMetadata.Link<ExpressionBridge, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       thumbnailPreviews: $ObjectMetadata.Link<ThumbnailPreview, true>;
     };
     pluralDisplayName: '';
@@ -167,21 +190,27 @@ export interface CharacterDoc extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BodyShape'
+       *   display name: 'BodyType'
        */
-      bodyShape: $PropertyDef<'string', 'nullable', 'single'>;
+      bodyType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharacterName'
+       */
+      characterName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DocName'
-       */
-      docName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +232,33 @@ export interface CharacterDoc extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EyeColorHex'
-       */
-      eyeColorHex: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HairColorHex'
+       *   display name: 'HeightMeters'
        */
-      hairColorHex: $PropertyDef<'string', 'nullable', 'single'>;
+      heightMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkinToneIndex'
+       *   display name: 'IsFemale'
        */
-      skinToneIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      isFemale: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
